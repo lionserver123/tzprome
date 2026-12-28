@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountUp();
   initCoverflow();
   markActiveNav();
+  initSliderPreload();
+  initAnnounce();
 });
 
 /* ---- Mobile nav toggle ---- */
@@ -225,6 +227,9 @@ function initCountUp() {
     const prefix = el.getAttribute('data-prefix') || '';
     const suffix = el.getAttribute('data-suffix') || '';
     const useCommas = !el.hasAttribute('data-no-commas');
+    // hold the final width so the neighbouring columns don't shift while counting
+    el.textContent = prefix + format(target, decimals, useCommas) + suffix;
+    el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
     const start = performance.now();
 
     function tick(now) {
@@ -236,6 +241,7 @@ function initCountUp() {
         requestAnimationFrame(tick);
       } else {
         el.textContent = prefix + format(target, decimals, useCommas) + suffix;
+        el.style.minWidth = '';
       }
     }
     requestAnimationFrame(tick);
@@ -268,11 +274,11 @@ function initCoverflow() {
   if (!track) return;
 
   const CATEGORIES = [
-    { key: 'sport', name: '\u9ad4\u80b2\u6295\u6ce8', href: 'sport.html',    img: 'images/game-sport.png', imgActive: 'images/game-sport-active.png' },
-    { key: 'card',  name: '\u68cb\u724c\u904a\u6232', href: 'mb.html',       img: 'images/game-card.png',  imgActive: 'images/game-card-active.png'  },
-    { key: 'slot',  name: '\u96fb\u5b50\u904a\u6232', href: 'slot.html',     img: 'images/game-slot.png',  imgActive: 'images/game-slot-active.png'  },
-    { key: 'chess', name: '\u771f\u4eba\u8996\u8a0a', href: 'live.html',     img: 'images/game-chess.png', imgActive: 'images/game-chess-active.png' },
-    { key: 'lotto', name: '\u5f69\u7968\u904a\u6232', href: 'activity.html', img: 'images/game-lotto.png', imgActive: 'images/game-lotto-active.png' }
+    { key: 'sport', name: '\u9ad4\u80b2\u6295\u6ce8', img: 'images/game-sport.webp', imgActive: 'images/game-sport-active.webp' },
+    { key: 'card',  name: '\u68cb\u724c\u904a\u6232', img: 'images/game-card.webp',  imgActive: 'images/game-card-active.webp'  },
+    { key: 'slot',  name: '\u96fb\u5b50\u904a\u6232', img: 'images/game-slot.webp',  imgActive: 'images/game-slot-active.webp'  },
+    { key: 'chess', name: '\u771f\u4eba\u8996\u8a0a', img: 'images/game-chess.webp', imgActive: 'images/game-chess-active.webp' },
+    { key: 'lotto', name: '\u5f69\u7968\u904a\u6232', img: 'images/game-lotto.webp', imgActive: 'images/game-lotto-active.webp' }
   ];
 
   const BLOCKS = 3;                     // 3 sets of 5 = 15 cards, buffer on both sides of the loop reset
@@ -288,14 +294,12 @@ function initCoverflow() {
   const frag = document.createDocumentFragment();
   for (let i = 0; i < TOTAL; i++) {
     const cat = CATEGORIES[i % CATEGORIES.length];
-    const card = document.createElement('a');
+    const card = document.createElement('div');   // links removed for now
     card.className = 'coverflow-card';
-    card.href = cat.href;
     card.setAttribute('data-key', cat.key);
-    card.setAttribute('aria-label', cat.name);
     card.innerHTML = `
-      <img class="img-default" src="${cat.img}" alt="${cat.name}" onerror="this.style.display='none'" style="opacity:1;">
-      <img class="img-active" src="${cat.imgActive}" alt="${cat.name}" onerror="this.style.display='none'" style="opacity:0;">
+      <img class="img-default" src="${cat.img}" alt="${cat.name}" loading="lazy" decoding="async" onerror="this.style.display='none'" style="opacity:1;">
+      <img class="img-active" src="${cat.imgActive}" alt="${cat.name}" loading="lazy" decoding="async" onerror="this.style.display='none'" style="opacity:0;">
     `;
     // Fixed base size, set inline so no external CSS rule can ever override it
     card.style.width = DEFAULT_W + 'px';
@@ -432,4 +436,36 @@ function markActiveNav() {
     const href = link.getAttribute('href');
     if (href === current) link.classList.add('is-active');
   });
+}
+
+/* ---- Load every image in a moving row as soon as the row gets close ----
+   Tickers / carousels move via CSS transform, so a plain loading="lazy" image
+   could still be blank when it slides into view. */
+function initSliderPreload() {
+  const rows = document.querySelectorAll('.slot-ticker, .sport-ticker, .slot-preview, .coverflow, .sport-classic-scroll, .step-panels');
+  const load = row => row.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  if (!('IntersectionObserver' in window)) { rows.forEach(load); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      load(e.target);
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '600px 0px' });
+  rows.forEach(row => io.observe(row));
+}
+
+/* ---- Announcement marquee: repeat the list so the loop has no gap ---- */
+function initAnnounce() {
+  const track = document.querySelector('.announce-track');
+  const group = track && track.querySelector('.announce-group');
+  if (!group) return;
+  for (let i = 0; i < 3; i++) {
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
+    track.appendChild(copy);
+  }
+  track.style.setProperty('--announce-duration', (group.offsetWidth / 50).toFixed(1) + 's');   // 50px per second
+  track.classList.add('is-running');
 }

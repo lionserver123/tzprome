@@ -18,13 +18,14 @@
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  gap: 16px;
+  min-width: 178px;
 }
 
-.stat-label { font-weight: 500; font-size: 20px; color: var(--color-black); }
-.stat-value { font-weight: 700; font-size: 48px; color: var(--color-brand); font-family: var(--font-display), var(--font-base); }
-.stat-desc { font-size: 16px; color: var(--color-black); }
+/* ref: Figma node 8637:7091 */
+.stat-label { font-weight: 500; font-size: 20px; line-height: 24px; color: var(--color-black); }
+.stat-value { font-weight: 900; font-size: 48px; line-height: 32px; letter-spacing: -.05em; white-space: nowrap; color: var(--color-brand); font-family: Inter, var(--font-base); }
+.stat-desc { font-size: 16px; line-height: 24px; color: var(--color-black); }
 
 .stat-divider { width: 1px; height: 128px; background: var(--color-navy); flex-shrink: 0; }
 
@@ -181,4 +182,10 @@
   .step-text { width: 100%; }
 
   /* coverflow card size is intentionally constant across breakpoints — see js/main.js */
+}
+
+/* Inter is wider than the previous display font: keep the counters from colliding */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .stats-card { padding: 32px 48px; }
+  .stat-value { font-size: 36px; }
 }

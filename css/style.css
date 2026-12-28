@@ -49,7 +49,7 @@
 html, body, h1, h2, h3, h4, p, ul, ol, li, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { text-decoration: none; color: inherit; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; width: auto; height: auto; display: block; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 input, textarea, select { font: inherit; }
 
@@ -74,6 +74,7 @@ input, textarea, select { font: inherit; }
   /* Layout */
   --content-max: 1440px;
   --header-height: 96px;
+  --announce-height: 40px;
   --radius: 16px;
 
   /* Button */
@@ -88,7 +89,7 @@ body {
   color: var(--color-black);
   background: var(--color-white);
   line-height: 1.5;
-  padding-top: var(--header-height);
+  padding-top: calc(var(--header-height) + var(--announce-height));
   -webkit-font-smoothing: antialiased;
 }
 
@@ -329,22 +330,17 @@ section {
   animation: none;   /* hold steady at the strongest glow instead of pulsing */
 }
 
+/* Header login button — same look as .btn-primary, without any glow */
 .btn-solid {
-  background: var(--color-brand);
+  background: var(--gradient-brand);
   color: var(--color-white);
 }
 
 .btn-solid:hover,
-.btn-solid:focus-visible {
-  box-shadow: 0 0 15px #008cff;
-  transform: translateY(-2px);
-}
-
+.btn-solid:focus-visible,
 .btn-solid:active {
   background: var(--color-white);
   color: var(--color-navy);
-  box-shadow: 0 0 15px #008cff;
-  transform: translateY(0) scale(0.97);
 }
 
 /* ---- Header ---- */
@@ -368,6 +364,48 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+}
+
+/* ---- Announcement marquee under the nav bar (ref: Figma node 8669:3869) ---- */
+.announce {
+  position: absolute;   /* hangs off the bottom of the fixed header, so both stay on screen */
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--announce-height);
+  background: #2F3B5E;
+  box-shadow: 0 8px 4px rgba(0, 7, 25, 0.3);
+  font-size: 16px;   /* same size as .stat-desc on the homepage */
+  line-height: 24px;
+}
+.announce-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+.announce-label {
+  flex: 0 0 104px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+.announce-viewport { flex: 1; min-width: 0; overflow: hidden; }
+.announce-track { display: flex; width: max-content; }
+.announce-group { display: flex; gap: 24px; padding-right: 24px; white-space: nowrap; }
+.announce-group a { display: block; padding: 8px 0; color: var(--color-white); }
+.announce-group a:hover,
+.announce-group a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.announce-track.is-running { animation: announce-scroll var(--announce-duration, 20s) linear infinite; }
+.announce-viewport:hover .announce-track,
+.announce-viewport:focus-within .announce-track { animation-play-state: paused; }
+@keyframes announce-scroll {
+  to { transform: translateX(-25%); }   /* 4 identical groups — see initAnnounce() in js/main.js */
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce-track.is-running { animation: none; }
+  .announce-viewport { overflow-x: auto; scrollbar-width: none; }
 }
 
 .site-logo { flex-shrink: 0; }
@@ -613,8 +651,11 @@ section {
 
   .nav-toggle { display: block; }
 
+  .announce-label { flex-basis: 96px; }
+
   .site-nav {
     position: fixed;
+    z-index: 1;   /* the open menu covers the announcement bar */
     top: var(--header-height);
     left: 0;
     right: 0;
@@ -720,7 +761,7 @@ section {
     justify-content: center;   /* content centres horizontally instead of sitting at a left inset */
     align-items: flex-end;     /* content pins to the bottom of the slide */
   }
-  .hero-slide h1 { font-size: 48px; line-height: 56px; white-space: normal; }
+  .hero-slide h1 { font-size: min(48px, calc((100vw - 40px) / 8)); line-height: 1.1667; white-space: normal; }   /* longest line is 8 characters: always fits on one line */
 
   .cta-text { font-size: 22px; line-height: 30px; }
   .cta-media { width: 140px; height: 134px; }
@@ -738,4 +779,41 @@ section {
   .site-logo img { height: 48px; }
   .section-title { font-size: 32px; line-height: 38px; }
   .btn { font-size: 16px; }
+}
+
+/* ---- Floating register button (bottom right, every page) ---- */
+.float-register {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  width: 152px;
+  border-radius: 50%;
+  animation: float-register-pulse 1.6s ease-in-out infinite;
+}
+.float-register img { width: 100%; }
+.float-register:hover { animation-play-state: paused; }
+.float-register:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
+@keyframes float-register-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+@media (max-width: 767px) {
+  .float-register { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 104px; }
+}
+/* Keep the end of the footer clear of the button */
+@media (min-width: 1025px) {
+  .footer-social { margin-right: max(0px, calc(200px - (100vw - 1328px) / 2)); }
+}
+@media (min-width: 1025px) and (max-width: 1420px) {
+  .site-footer { padding-bottom: 104px; }
+}
+@media (max-width: 1024px) {
+  .site-footer { padding-bottom: 184px; }
+}
+@media (max-width: 767px) {
+  .site-footer { padding-bottom: 128px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-register { animation: none; }
 }

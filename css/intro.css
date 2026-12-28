@@ -1,0 +1,105 @@
+/* ==========================================================================
+   首頁開場：盾牌能量載入 (0–100%) → 形象影片 → 首頁
+   只在 <html class="has-intro"> 時顯示；js/intro.js 播完後會整個移除
+   ========================================================================== */
+
+.intro { display: none; }
+
+.has-intro { overflow: hidden; }
+.has-intro body { overflow: hidden; }
+.has-intro .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050914;
+  overflow: hidden;
+  transition: opacity .6s ease;
+}
+.has-intro .intro.is-leaving { opacity: 0; pointer-events: none; }
+
+/* ---- Loading ---- */
+.intro-loading {
+  position: absolute;
+  inset: 0;
+  transition: opacity .45s ease;
+}
+.intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-percent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  margin-top: calc(var(--intro-shield, 260px) * .5 - 2px);
+  text-align: center;
+  color: #F2F2F2;
+  font-family: Inter, var(--font-base);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 56px;
+  font-variant-numeric: tabular-nums;
+  transition: opacity .2s ease;
+}
+.intro.is-full .intro-percent { opacity: 0; }
+.intro.is-video .intro-loading { opacity: 0; }
+
+/* ---- Video ---- */
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.intro.is-video .intro-video { opacity: 1; }
+
+.intro-skip,
+.intro-sound {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F2F2F2;
+  background: rgba(5, 9, 20, .62);
+  border: 1px solid rgba(242, 242, 242, .55);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, background .25s ease, border-color .25s ease;
+}
+.intro.is-video .intro-skip,
+.intro.is-video .intro-sound { opacity: 1; visibility: visible; }
+.intro-skip:hover,
+.intro-sound:hover { background: #6990D9; border-color: #6990D9; }
+.intro-skip:focus-visible,
+.intro-sound:focus-visible { outline: 3px solid #F2F2F2; outline-offset: 3px; }
+
+.intro-skip {
+  left: 50%;
+  bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  gap: 10px;
+  height: 52px;
+  padding: 0 32px;
+  border-radius: 26px;
+  font-family: Inter, var(--font-base);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.intro-skip svg { width: 9px; height: 16px; }
+
+.intro-sound {
+  top: calc(20px + env(safe-area-inset-top, 0px));
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.intro-sound svg { width: 22px; height: 22px; }
+.intro-sound .icon-on { display: none; }
+.intro-sound[aria-pressed="true"] .icon-on { display: block; }
+.intro-sound[aria-pressed="true"] .icon-off { display: none; }

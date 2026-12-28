@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TZ 娛樂城 | 娛樂由你掌握 精彩遊戲即刻啟程</title>
 <meta name="description" content="TZ娛樂城是全球最大的線上綜合性娛樂平台，提供真人、棋牌、彩券、電競、百家樂、電子、體育賽事、直播等服務，24小時客服、快速出入金。">
+<link rel="canonical" href="https://www.tzgaming.tw/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TZ 娛樂城">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="TZ 娛樂城 | 娛樂由你掌握 精彩遊戲即刻啟程">
+<meta property="og:description" content="TZ娛樂城是全球最大的線上綜合性娛樂平台，提供真人、棋牌、彩券、電競、百家樂、電子、體育賽事、直播等服務，24小時客服、快速出入金。">
+<meta property="og:url" content="https://www.tzgaming.tw/">
+<meta property="og:image" content="https://www.tzgaming.tw/images/og/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -12,15 +23,42 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/intro.css">
+<script>
+  /* 開場動畫：每個分頁只播一次；?intro=1 可強制重播 */
+  (function () {
+    var seen = false;
+    try { seen = sessionStorage.getItem('tzIntroSeen') === '1'; } catch (e) {}
+    if (seen && location.search.indexOf('intro=1') === -1) return;
+    var root = document.documentElement;
+    root.classList.add('has-intro');
+    setTimeout(function () { if (!window.introStarted) root.classList.remove('has-intro'); }, 6000);
+  })();
+</script>
 <script src="https://www.goseo.tw/returnseo/js/ga.min.js"></script>
 </head>
 <body>
+
+<!-- ===== Intro (loading + video) ===== -->
+<div class="intro" id="intro">
+  <div class="intro-loading">
+    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <div class="intro-percent" id="introPercent" role="progressbar" aria-label="載入中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</div>
+  </div>
+  <video class="intro-video" id="introVideo" data-desktop="videos/intro-desktop.mp4" data-mobile="videos/intro-mobile.mp4" muted playsinline preload="none" aria-label="TZ 娛樂城形象影片"></video>
+  <button class="intro-sound" id="introSound" type="button" aria-label="影片聲音" aria-pressed="false">
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6m0-6-6 6"/></svg>
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button class="intro-skip" id="introSkip" type="button" aria-label="Skip">SKIP<svg viewBox="0 0 9 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 6 6.5-6 6.5"/></svg></button>
+</div>
+<script src="js/intro.js"></script>
 
 <!-- ===== Header ===== -->
 <header class="site-header">
   <div class="container">
     <a href="index.html" class="site-logo" aria-label="TZ 娛樂城 首頁">
-      <img src="images/tz-logo.png" alt="TZ 娛樂城">
+      <img src="images/tz-logo.webp" alt="TZ 娛樂城" width="522" height="310">
     </a>
     <nav class="site-nav" id="siteNav">
       <ul class="nav-list">
@@ -38,6 +76,21 @@
       <span></span><span></span>
     </button>
   </div>
+  <!-- 最新公告跑馬燈：要改公告只需修改這三行文字 -->
+  <div class="announce" role="region" aria-label="最新公告">
+    <div class="announce-inner">
+      <p class="announce-label">最新公告</p>
+      <div class="announce-viewport">
+        <div class="announce-track">
+          <ul class="announce-group">
+            <li><a href="activity.html">【電子遊戲 】電子館週儲 10% 優惠，每週最高回饋 30000 點。</a></li>
+            <li><a href="activity.html">【新手活動 】全館首儲大放送，加入即送 1000 回饋。</a></li>
+            <li><a href="activity.html">【體育賽事 】體育首儲大放送，加入即送 1000 回饋。</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -47,8 +100,8 @@
     <div class="hero-track">
       <div class="hero-slide">
         <div class="hero-slide-bg">
-          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-1.png')"></div>
-          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-1.png')"></div>
+          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-1.webp')"></div>
+          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-1.webp')"></div>
         </div>
         <div class="hero-slide-content">
           <div class="hero-slide-inner">
@@ -59,24 +112,24 @@
       </div>
       <div class="hero-slide">
         <div class="hero-slide-bg">
-          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-2.png')"></div>
-          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-2.png')"></div>
+          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-2.webp')"></div>
+          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-2.webp')"></div>
         </div>
         <div class="hero-slide-content">
           <div class="hero-slide-inner">
-            <h1>娛樂由你掌握<br>精彩遊戲即刻啟程</h1>
+            <h1>挑戰巔峰玩家<br>讓每一局充滿期待</h1>
             <a href="https://tzg888.com/link/tzgaming_referral" class="btn btn-primary">立即註冊</a>
           </div>
         </div>
       </div>
       <div class="hero-slide">
         <div class="hero-slide-bg">
-          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-3.png')"></div>
-          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-3.png')"></div>
+          <div class="hero-slide-bg-img is-desktop" style="background-image:url('images/hero-desktop-3.webp')"></div>
+          <div class="hero-slide-bg-img is-mobile" style="background-image:url('images/hero-mobile-3.webp')"></div>
         </div>
         <div class="hero-slide-content">
           <div class="hero-slide-inner">
-            <h1>娛樂由你掌握<br>精彩遊戲即刻啟程</h1>
+            <h1>快速出金到位<br>贏得精彩領得痛快</h1>
             <a href="https://tzg888.com/link/tzgaming_referral" class="btn btn-primary">立即註冊</a>
           </div>
         </div>
@@ -126,7 +179,7 @@
   <!-- ===== About / Promo ===== -->
   <section class="about-section">
     <div class="about-media">
-      <img src="images/placeholders/about-photo-index.png" alt="TZ 娛樂城遊戲情境圖">
+      <img src="images/placeholders/about-photo-index.webp" alt="TZ 娛樂城遊戲情境圖" width="520" height="390" loading="lazy" decoding="async">
     </div>
     <div class="about-content">
       <div class="about-heading">
@@ -194,27 +247,27 @@
     <div class="content-1440">
     <div class="why-grid">
       <div class="why-item">
-        <img src="images/placeholders/why-icon-01.png" alt="">
+        <img src="images/placeholders/why-icon-01.png" alt="" width="300" height="300" loading="lazy" decoding="async">
         <h3>安全守護</h3>
         <p>多重加密安全防護機制，守護帳戶與個人資料安全。</p>
       </div>
       <div class="why-item">
-        <img src="images/placeholders/why-icon-02.png" alt="">
+        <img src="images/placeholders/why-icon-02.png" alt="" width="300" height="300" loading="lazy" decoding="async">
         <h3>快速出金</h3>
         <p>簡化出金流程，讓資金更快速到位，提升遊戲體驗。</p>
       </div>
       <div class="why-item">
-        <img src="images/placeholders/why-icon-03.png" alt="">
+        <img src="images/placeholders/why-icon-03.png" alt="" width="300" height="300" loading="lazy" decoding="async">
         <h3>24H客服</h3>
         <p>專業客服全天候待命，隨時協助解決您的大小問題。</p>
       </div>
       <div class="why-item">
-        <img src="images/placeholders/why-icon-04.png" alt="">
+        <img src="images/placeholders/why-icon-04.png" alt="" width="300" height="300" loading="lazy" decoding="async">
         <h3>遊戲多元</h3>
         <p>匯集體育、直播、電子等豐富內容，隨時享受精彩娛樂。</p>
       </div>
       <div class="why-item">
-        <img src="images/placeholders/why-icon-05.png" alt="">
+        <img src="images/placeholders/why-icon-05.png" alt="" width="300" height="300" loading="lazy" decoding="async">
         <h3>公平公正</h3>
         <p>透明遊戲規則與穩定系統，打造安心、公平的娛樂環境。</p>
       </div>
@@ -311,13 +364,13 @@
   </section>
 
   <!-- ===== CTA Banner ===== -->
-  <section class="cta-banner" style="background-image:url('images/placeholders/cta-banner-bg-01.png')">
+  <section class="cta-banner" style="background-image:url('images/placeholders/cta-banner-bg-01.webp')">
     <div class="content-1440 cta-inner">
       <div class="cta-content">
         <div class="cta-media">
-          <img src="images/placeholders/cta-media-01.png" alt="">
+          <img src="images/placeholders/cta-media-01.webp" alt="" width="276" height="264" loading="lazy" decoding="async">
         </div>
-        <p class="cta-text">立即加入TZ娛樂城<br>專領取專屬優惠，開啟遊戲之旅！</p>
+        <p class="cta-text">立即加入TZ娛樂城<br>領取專屬優惠，開啟遊戲之旅！</p>
       </div>
       <a href="https://tzg888.com/link/tzgaming_referral" class="btn btn-primary">立即註冊</a>
     </div>
@@ -329,12 +382,12 @@
 <footer class="site-footer">
   <div class="content-1440">
     <div class="footer-partners">
-      <img src="images/placeholders/partner-logo-01.png" alt="Yabo">
-      <img src="images/placeholders/partner-logo-02.png" alt="DG">
-      <img src="images/placeholders/partner-logo-03.png" alt="SA Gaming">
-      <img src="images/placeholders/partner-logo-04.png" alt="GR">
-      <img src="images/placeholders/partner-logo-05.png" alt="AB">
-      <img src="images/placeholders/partner-logo-06.png" alt="Super">
+      <img src="images/placeholders/partner-logo-01.png" alt="Yabo" width="117" height="68" loading="lazy" decoding="async">
+      <img src="images/placeholders/partner-logo-02.png" alt="DG" width="129" height="61" loading="lazy" decoding="async">
+      <img src="images/placeholders/partner-logo-03.png" alt="SA Gaming" width="73" height="57" loading="lazy" decoding="async">
+      <img src="images/placeholders/partner-logo-04.png" alt="GR" width="150" height="54" loading="lazy" decoding="async">
+      <img src="images/placeholders/partner-logo-05.png" alt="AB" width="173" height="69" loading="lazy" decoding="async">
+      <img src="images/placeholders/partner-logo-06.png" alt="Super" width="69" height="69" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -356,7 +409,7 @@
   <div class="content-1440">
     <div class="footer-bottom">
       <div class="footer-brand">
-        <img src="images/tz-logo.png" alt="TZ 娛樂城">
+        <img src="images/tz-logo.webp" alt="TZ 娛樂城" width="522" height="310" loading="lazy" decoding="async">
         <span class="footer-copy">© 2026 TZ Gaming. All Rights Reserved.</span>
       </div>
       <div class="footer-social">
@@ -373,6 +426,11 @@
     </div>
   </div>
 </footer>
+
+<!-- ===== Floating register button ===== -->
+<a class="float-register" href="https://tzg888.com/link/tzgaming_referral">
+  <img src="images/float-register.webp" alt="首次儲值贈1688，立即註冊" width="352" height="389">
+</a>
 
 <script src="js/main.js"></script>
 </body>

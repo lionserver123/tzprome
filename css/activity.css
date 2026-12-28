@@ -35,20 +35,26 @@
   overflow: hidden;
   transition: max-height .35s ease;
 }
-.activity-card.is-open .activity-details { max-height: 900px; }
+.activity-card.is-open .activity-details { max-height: 3000px; }
 
 .activity-detail-block { padding: 24px 24px 0; }
 .activity-detail-block h3 { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--color-navy); margin-bottom: 8px; }
 .activity-detail-block ol { list-style: decimal; padding-left: 18px; }
 .activity-detail-block ol li { font-size: 12px; line-height: 18px; color: var(--color-black); }
-.activity-vip-rates { font-size: 12px; line-height: 18px; color: var(--color-black); white-space: pre-line; }
+.activity-note { font-size: 12px; line-height: 18px; color: var(--color-black); }
+
+/* VIP tier tables */
+.activity-table { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 16px; line-height: 24px; color: var(--color-black); }
+.activity-table th, .activity-table td { padding: 8px 12px; text-align: right; font-weight: 400; border-bottom: 1px solid rgba(0, 0, 0, .12); white-space: nowrap; }
+.activity-table th:first-child { text-align: left; }
+.activity-table thead th { font-weight: 700; color: var(--color-navy); border-bottom: 2px solid var(--color-brand); }
 
 /* Open state (ref: Figma "Frame 369" Property1=Variant2) — title and body
    text both step up a size for readability once the card is expanded. */
 .activity-card.is-open .activity-detail-block h3 { font-size: 20px; }
 .activity-card.is-open .activity-detail-block ol { padding-left: 24px; }
 .activity-card.is-open .activity-detail-block ol li { font-size: 16px; line-height: 24px; }
-.activity-card.is-open .activity-vip-rates { font-size: 16px; line-height: 24px; }
+.activity-card.is-open .activity-note { font-size: 16px; line-height: 24px; }
 
 .activity-footer {
   display: flex;
@@ -87,8 +93,15 @@
 @media (max-width: 640px) {
   .activity-card { padding: 14px 6px; }   /* 2px less than Figma's 16/8 to offset the 2px border, same trick as desktop */
   .activity-card.is-open .activity-detail-block { padding-left: 16px; padding-right: 16px; }
+  .activity-table { font-size: 14px; }
+  .activity-table th, .activity-table td { padding: 8px 4px; }
   .activity-footer { flex-direction: column; align-items: center; padding-top: 16px; }
   .activity-time { flex-direction: column; gap: 4px; text-align: center; font-size: 16px; height: 56px; justify-content: center; }
   .activity-time strong { font-weight: 800; font-size: 20px; }
   .activity-time span { font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+  .activity-table { font-size: 12px; }
+  .activity-table th, .activity-table td { padding: 8px 2px; }
 }
