@@ -40,17 +40,11 @@
 ------------------------------------------------------------------ */
 .games-section { padding: 40px 0 80px; overflow: hidden; }
 
-.coverflow-wrap {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 56px;      /* 1440 total, 56px inset each side → 1328px usable */
-  box-sizing: border-box;
-}
+.coverflow-wrap { width: 100%; }   /* full-bleed: cards run off both screen edges */
 
 .coverflow {
   position: relative;      /* establishes the offsetParent for .coverflow-track, matching the confirmed demo's #viewport — required so the translateX math in main.js lines up correctly */
-  width: 100%;      /* fills the 1328px usable area, scales down with the viewport on smaller screens */
+  width: 100%;
   height: 465px;     /* hard constant, matches the active card's height — never recalculated, so the section can't jump */
   overflow: hidden;
 }

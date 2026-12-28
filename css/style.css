@@ -744,23 +744,22 @@ section {
      left-aligned/vertically-centred to centred/bottom-anchored, still scaling
      fluidly with viewport width down to the 320px reference.
 
-     Height uses aspect-ratio (locked to the real 640×1120 portrait art)
-     instead of a clamp(), which only matched that ratio exactly at 320px —
-     at every other common phone width (375–430px) the box was wider than
-     640:1120, so background-size:cover cropped the sides of the image to
-     fill it. aspect-ratio keeps the box's proportions identical to the
-     source image at every width, so the whole banner always shows. */
+     aspect-ratio matches the 640×900 mobile art exactly, so the whole
+     banner always shows with nothing cropped. The artwork sits in the top
+     two thirds; the headline and button sit on the gradient below it. */
   .hero-slide {
-    aspect-ratio: 640 / 1120;
+    aspect-ratio: 640 / 900;
     height: auto;
   }
   .hero-slide-bg-img.is-desktop { display: none; }
   .hero-slide-bg-img.is-mobile { display: block; }
   .hero-slide-content {
-    padding: 40px 16px;
+    padding: 0 16px clamp(14px, 5vw, 32px);
     justify-content: center;   /* content centres horizontally instead of sitting at a left inset */
     align-items: flex-end;     /* content pins to the bottom of the slide */
   }
+  .hero-slide-inner { gap: clamp(12px, 4vw, 24px); }
+  .hero-slide .btn { height: 48px; }
   .hero-slide h1 { font-size: min(48px, calc((100vw - 40px) / 8)); line-height: 1.1667; white-space: normal; }   /* longest line is 8 characters: always fits on one line */
 
   .cta-text { font-size: 22px; line-height: 30px; }

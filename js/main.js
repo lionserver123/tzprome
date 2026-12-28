@@ -274,20 +274,20 @@ function initCoverflow() {
   if (!track) return;
 
   const CATEGORIES = [
-    { key: 'sport', name: '\u9ad4\u80b2\u6295\u6ce8', img: 'images/game-sport.webp', imgActive: 'images/game-sport-active.webp' },
-    { key: 'card',  name: '\u68cb\u724c\u904a\u6232', img: 'images/game-card.webp',  imgActive: 'images/game-card-active.webp'  },
-    { key: 'slot',  name: '\u96fb\u5b50\u904a\u6232', img: 'images/game-slot.webp',  imgActive: 'images/game-slot-active.webp'  },
-    { key: 'chess', name: '\u771f\u4eba\u8996\u8a0a', img: 'images/game-chess.webp', imgActive: 'images/game-chess-active.webp' },
-    { key: 'lotto', name: '\u5f69\u7968\u904a\u6232', img: 'images/game-lotto.webp', imgActive: 'images/game-lotto-active.webp' }
+    { key: 'sport', name: '體育賽事', img: 'images/game-sport.webp?v=a05e2be7', imgActive: 'images/game-sport-active.webp?v=bf391451' },
+    { key: 'card',  name: '線上牌桌', img: 'images/game-card.webp?v=55aab509',  imgActive: 'images/game-card-active.webp?v=b74d931e'  },
+    { key: 'slot',  name: '電子遊戲', img: 'images/game-slot.webp?v=ff14a8c0',  imgActive: 'images/game-slot-active.webp?v=763a1c68'  },
+    { key: 'chess', name: '棋牌遊戲', img: 'images/game-chess.webp?v=1617a8e0', imgActive: 'images/game-chess-active.webp?v=a9ebe411' },
+    { key: 'lotto', name: '彩票遊戲', img: 'images/game-lotto.webp?v=b217cb6e', imgActive: 'images/game-lotto-active.webp?v=d647ec60' }
   ];
 
-  const BLOCKS = 3;                     // 3 sets of 5 = 15 cards, buffer on both sides of the loop reset
+  const BLOCKS = 5;                     // 5 sets of 5 = 25 cards: fills both sides on screens up to 4K
   const TOTAL = CATEGORIES.length * BLOCKS;
   const CENTER_OFFSET = 2;              // centre card = baseIndex + 2 (2 default cards lead it on screen)
   const ADVANCE_MS = 2000;              // slide one card every 2 seconds
 
   // Card size is intentionally constant at every screen size (per spec) —
-  // only the 1440px container's 56px side inset responds to the viewport.
+  // the row itself runs edge to edge.
   const DEFAULT_W = 240, DEFAULT_H = 399, ACTIVE_W = 280, ACTIVE_H = 465;
   const GAP = 56;   // must match .coverflow-track's CSS `gap` — used for the render() centring math below
 
@@ -298,8 +298,8 @@ function initCoverflow() {
     card.className = 'coverflow-card';
     card.setAttribute('data-key', cat.key);
     card.innerHTML = `
-      <img class="img-default" src="${cat.img}" alt="${cat.name}" loading="lazy" decoding="async" onerror="this.style.display='none'" style="opacity:1;">
-      <img class="img-active" src="${cat.imgActive}" alt="${cat.name}" loading="lazy" decoding="async" onerror="this.style.display='none'" style="opacity:0;">
+      <img class="img-default" src="${cat.img}" alt="${cat.name}" loading="lazy" decoding="sync" onerror="this.style.display='none'" style="opacity:1;">
+      <img class="img-active" src="${cat.imgActive}" alt="" loading="lazy" decoding="sync" onerror="this.style.display='none'" style="opacity:0;">
     `;
     // Fixed base size, set inline so no external CSS rule can ever override it
     card.style.width = DEFAULT_W + 'px';
@@ -311,7 +311,8 @@ function initCoverflow() {
   track.appendChild(frag);
 
   const cards = Array.from(track.children);
-  let baseIndex = CATEGORIES.length;   // start in the middle block
+  const HOME = CATEGORIES.length * 2;   // the middle block
+  let baseIndex = HOME;
   let activeCard = null;
   let timer = null;
 
@@ -381,25 +382,13 @@ function initCoverflow() {
   }
 
   function advance() {
-    baseIndex += 1;
-    if (baseIndex >= CATEGORIES.length * 2) {
-      // Slide into the 3rd block, then snap back to the 2nd block instantly \u2014
-      // both blocks are identical, so the reset is invisible.
-      render(true);
-      const onEnd = (e) => {
-        // transitionend bubbles from every card's width/height and every
-        // image's opacity transition too (9+ events fire almost at once
-        // on every step). Without this filter, the reset can be triggered
-        // by one of those instead of the track's own slide finishing \u2014
-        // firing early, mid-slide, and causing a visible stutter/jump.
-        if (e.target !== track || e.propertyName !== 'transform') return;
-        track.removeEventListener('transitionend', onEnd);
-        baseIndex -= CATEGORIES.length;
-        render(false);
-      };
-      track.addEventListener('transitionend', onEnd);
-      return;
+    // Endless loop: every block is identical, so once a full lap is done jump
+    // back one block (invisible — everything is at rest) and then slide on.
+    if (baseIndex >= HOME + CATEGORIES.length) {
+      baseIndex -= CATEGORIES.length;
+      render(false);
     }
+    baseIndex += 1;
     render(true);
   }
 
@@ -418,12 +407,16 @@ function initCoverflow() {
 
   track.addEventListener('mouseenter', stop);
   track.addEventListener('mouseleave', () => { if (!prefersReducedMotion) start(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (!prefersReducedMotion) start();
+  });
 
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     // card sizes never change — this only re-measures the track's translateX
-    // offset, since the 56px inset area can still change width with the viewport.
+    // offset, since the row is as wide as the viewport.
     resizeTimer = setTimeout(() => render(false), 150);
   });
 }
