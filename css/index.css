@@ -183,3 +183,7 @@
   .stats-card { padding: 32px 48px; }
   .stat-value { font-size: 36px; }
 }
+
+@media (max-width: 640px) {
+  .hero-slide h1 { font-size: min(48px, calc((100vw - 40px) / 8.75)); }   /* second lines contain digits: 8.66 characters wide */
+}
